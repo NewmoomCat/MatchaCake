@@ -54,6 +54,7 @@ class PharPluginLoader implements PluginLoader{
 			$file = "phar://$file";
 			$className = $description->getMain();
 			$this->server->getLoader()->addPath("$file/src");
+			$this->server->getLoader()->addPsr4Path($description->getSrcNamespacePrefix(), "$file/src");
 
 			if(class_exists($className, true)){
 				$plugin = new $className();

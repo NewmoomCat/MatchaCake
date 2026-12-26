@@ -55,6 +55,7 @@ class FolderPluginLoader implements PluginLoader{
 
 				$className = $description->getMain();
 				$this->server->getLoader()->addPath($file . "/src");
+				$this->server->getLoader()->addPsr4Path($description->getSrcNamespacePrefix(), "/src");
 
 				if(class_exists($className, true)){
 					$plugin = new $className();

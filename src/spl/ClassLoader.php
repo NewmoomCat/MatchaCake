@@ -30,6 +30,14 @@ interface ClassLoader{
 	public function addPath($path, $prepend = false);
 
 	/**
+	 * 
+	 * @param string $namespacePrefix
+	 * @param string $path
+	 * @param bool   $prepend
+	 */
+	public function addPsr4Path(string $namespacePrefix, string $path, bool $prepend = false);
+
+	/**
 	 * Removes a path from the lookup list
 	 */
 	public function removePath($path);

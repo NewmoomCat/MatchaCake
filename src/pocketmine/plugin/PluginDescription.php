@@ -24,6 +24,7 @@ use pocketmine\permission\Permission;
 class PluginDescription{
 	private $name;
 	private $main;
+	private $srcNamespacePrefix = "";
 	private $api;
 	private $depend = [];
 	private $softDepend = [];
@@ -60,6 +61,7 @@ class PluginDescription{
 		$this->version = $plugin["version"];
 		$this->main = $plugin["main"];
 		$this->api = !is_array($plugin["api"]) ? [$plugin["api"]] : $plugin["api"];
+		$this->srcNamespacePrefix = $plugin["src-namespace-prefix"] ?? "";
 		if(!isset($plugin["geniapi"])){
 			$this->geniapi = ["1.0.0"];
 		}else{
@@ -177,6 +179,13 @@ class PluginDescription{
 	 */
 	public function getLoadBefore(){
 		return $this->loadBefore;
+	}
+
+	/**
+	 * @return string
+	 */
+	public function getSrcNamespacePrefix(){
+		return $this->srcNamespacePrefix;
 	}
 
 	/**
