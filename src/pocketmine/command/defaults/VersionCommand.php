@@ -1,21 +1,19 @@
 <?php
 
 /*
- *
- *   __  __           _            _                ____           _
- *  |  \/  |   __ _  | |_    ___  | |__     __ _   / ___|   __ _  | | __   ___
- *  | |\/| |  / _` | | __|  / __| | '_ \   / _` | | |      / _` | | |/ /  / _ \
- *  | |  | | | (_| | | |_  | (__  | | | | | (_| | | |___  | (_| | |   <  |  __/
- *  |_|  |_|  \__,_|  \__|  \___| |_| |_|  \__,_|  \____|  \__,_| |_|\_\  \___|
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XiGuaM Team
- * @link https://github.com/XiGuaM/MatchaCake
- *
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
  */
 
@@ -23,7 +21,7 @@ namespace pocketmine\command\defaults;
 
 use pocketmine\command\CommandSender;
 use pocketmine\event\TranslationContainer;
-use pocketmine\network\protocol\Info;
+use pocketmine\network\ProtocolManager;
 use pocketmine\plugin\Plugin;
 use pocketmine\utils\TextFormat;
 
@@ -45,27 +43,12 @@ class VersionCommand extends VanillaCommand{
 		}
 
 		if(\count($args) === 0){
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended.title"));
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended1", [
-				$sender->getServer()->getName(),
-				$sender->getServer()->getFormattedVersion("-"),
-				$sender->getServer()->getShortGitCommit(),
-				$sender->getServer()->getCodename()
-			]));
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended2", [
-				phpversion(),
-				PHP_OS
-			]));
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended3", [
-				$sender->getServer()->getApiVersion()
-
-			]));
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended4", [
-				$sender->getServer()->getVersion()
-			]));
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended5", [
-				Info::CURRENT_PROTOCOL
-			]));
+			$version = implode(", ",ProtocolManager::MINECRAFT_VERSION);
+			$sender->sendMessage("----------------- Server information ----------------");
+			$sender->sendMessage("Neko's Genisys (" . $sender->getServer()->getName() . ") core server (" . $sender->getServer()->getShortGitCommit() . ")");
+			$sender->sendMessage("Made by XinYueNeko");
+			$sender->sendMessage("Codename \"" . $sender->getServer()->getCodename() . "\" & PHP Version \"" . PHP_VERSION . "\"");
+			$sender->sendMessage("MCPE Version: " . $version);
 		}else{
 			$pluginName = \implode(" ", $args);
 			$exactPlugin = $sender->getServer()->getPluginManager()->getPlugin($pluginName);

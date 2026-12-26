@@ -1,21 +1,19 @@
 <?php
 
 /*
- *
- *   __  __           _            _                ____           _
- *  |  \/  |   __ _  | |_    ___  | |__     __ _   / ___|   __ _  | | __   ___
- *  | |\/| |  / _` | | __|  / __| | '_ \   / _` | | |      / _` | | |/ /  / _ \
- *  | |  | | | (_| | | |_  | (__  | | | | | (_| | | |___  | (_| | |   <  |  __/
- *  |_|  |_|  \__,_|  \__|  \___| |_| |_|  \__,_|  \____|  \__,_| |_|\_\  \___|
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XiGuaM Team
- * @link https://github.com/XiGuaM/MatchaCake
- *
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
  */
 
@@ -1169,7 +1167,7 @@ class Server{
 
 		try{
 			$path = $this->getDataPath() . "worlds/" . $name . "/";
-			/** @var \pocketmine\level\format\io\LevelProvider $provider */
+			/** @var \pocketmine\level\format\io\LevelProvider|mixed $provider */
 			$provider::generate($path, $name, $seed, $generator, $options);
 
 			$level = new Level($this, $name, $path, $provider);
@@ -1496,21 +1494,13 @@ class Server{
 	public function about(){
 		$version = implode(",",ProtocolManager::MINECRAFT_VERSION);
 		$string = "
-
-         §a __  __           _            _                ____           _           
-         |  \/  |   __ _  | |_    ___  | |__     __ _   / ___|   __ _  | | __   ___ 
-         | |\/| |  / _` | | __|  / __| | '_ \   / _` | | |      / _` | | |/ /  / _ \
-         | |  | | | (_| | | |_  | (__  | | | | | (_| | | |___  | (_| | |   <  |  __/
-         §6|_|  |_|  \__,_|  \__|  \___| |_| |_|  \__,_|  \____|  \__,_| |_|\_\  \___|
-
-	§aVersion: §2" . $this->getPocketMineVersion() . '§a (hash: §2' . $this->getShortGitCommit() . '§a) (codename: §2' . $this->getCodename() . '§a)
-	Client Version: §2' . $version . '§a
-	PHP Version: §2' . PHP_VERSION . '§a
-	OS: §2' . PHP_OS . '§a
-	This core is maintained by §lGenisysPro§r§2 (https://github.com/GenisysPro)§f
-	';
-
-		$this->getLogger()->info($string);
+ _   _    ____    ____   
+| \ | |  / ___|  / ___|  |  Neko's Genisys Core Server (" . $this->getShortGitCommit() . ")
+|  \| | | |  _  | |      |  Made by XinYueNeko
+| |\  | | |_| | | |___   |  Codename \"" . $this->getCodename() . "\" & PHP Version: " . PHP_VERSION . "
+|_| \_|  \____|  \____|  |  MCPE Version: $version
+		";
+		$this->logger->info($string);
 	}
 
 	public function loadAdvancedConfig(){
@@ -2443,7 +2433,9 @@ class Server{
 		try{
 			$dump = new CrashDump($this);
 		}catch(\Throwable $e){
-			$this->logger->critical($this->getLanguage()->translateString("pocketmine.crash.error", $e->getMessage()));
+			$this->logger->critical($this->getLanguage()->translateString("pocketmine.crash.error", [
+				$e->getMessage()
+			]));
 			return;
 		}
 
@@ -2725,7 +2717,7 @@ class Server{
 	 * @param null $defaultValue
 	 * @return bool|mixed|null
 	 */
-	public function getAdvancedProperty($variable, $defaultValue = null, Config $cfg = null){
+	public function getAdvancedProperty($variable, $defaultValue = null, ?Config $cfg = null){
 		$vars = explode(".", $variable);
 		$base = array_shift($vars);
 		if($cfg == null) $cfg = $this->advancedConfig;

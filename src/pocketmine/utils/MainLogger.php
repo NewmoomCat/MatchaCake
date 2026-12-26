@@ -1,21 +1,19 @@
 <?php
 
 /*
- *
- *   __  __           _            _                ____           _
- *  |  \/  |   __ _  | |_    ___  | |__     __ _   / ___|   __ _  | | __   ___
- *  | |\/| |  / _` | | __|  / __| | '_ \   / _` | | |      / _` | | |/ /  / _ \
- *  | |  | | | (_| | | |_  | (__  | | | | | (_| | | |___  | (_| | |   <  |  __/
- *  |_|  |_|  \__,_|  \__|  \___| |_| |_|  \__,_|  \____|  \__,_| |_|\_\  \___|
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XiGuaM Team
- * @link https://github.com/XiGuaM/MatchaCake
- *
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
  */
 
@@ -220,7 +218,7 @@ class MainLogger extends \AttachableThreadedLogger{
 			}
 		}
 
-		$message = TextFormat::toANSI(TextFormat::GREEN . date("H:i:s", $now) . "] " . TextFormat::RESET . $color . $threadName . "|" . $prefix . "] " . $message . TextFormat::RESET);
+		$message = TextFormat::toANSI(TextFormat::GREEN . "[" . date("H:i:s", $now) . "] " . TextFormat::RESET . $color . "[" . $threadName . "|" . $prefix . "] " . $message . TextFormat::RESET);
 		//$message = TextFormat::toANSI(TextFormat::AQUA . "[GenisysPro]->[" . date("H:i:s", $now) . "] " . TextFormat::RESET . $color . "[$prefix]:" . " " . $message . TextFormat::RESET);
 		//$message = TextFormat::toANSI(TextFormat::AQUA . "[" . date("H:i:s") . "] ". TextFormat::RESET . $color ."<".$prefix . ">" . " " . $message . TextFormat::RESET);
 		$cleanMessage = TextFormat::clean($message);
